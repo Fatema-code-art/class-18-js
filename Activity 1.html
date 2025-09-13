@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>click on the dice...</h1>
+    <div class="dice" onclick="stopstart()"></div>
+</body>
+<script>
+    var dice;
+    var dices= ['&#9856;','&#9857;','&#9858;','&#9859;','&#9860;','&#9861;'];
+    var stoppet= true;
+    var t;
+
+    function change(){
+        var randon= Math.floor(Math.random()*6);
+        dice.innerHTML=dices[random];
+    }
+
+    function begin(){
+        stopped=false;
+        t=setInterval(change,100);
+    }
+        
+        window.onload= function(){
+            dice= document.getElementById("dice");
+            begin();
+        }
+        function stopstart(){
+
+            if(stopped){
+                stopped= false;
+                t=setInterval(change,100);
+            }
+            else{
+                stopped= true;
+                clearInterval(t);
+            }
+
+            }
+        
+    
+</script>
+</html>
